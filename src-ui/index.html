@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarkView</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/explorer.css">
+    <link rel="stylesheet" href="styles/viewer.css">
+    <link rel="stylesheet" href="styles/search.css">
+    <link rel="stylesheet" href="styles/tabs.css">
+
+    <!-- Syntax highlighting themes -->
+    <link rel="stylesheet" href="libs/styles/github.min.css" id="highlight-light">
+    <link rel="stylesheet" href="libs/styles/github-dark.min.css" id="highlight-dark" disabled>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1 class="app-title" data-i18n="appTitle">MarkView</h1>
+            <div class="header-actions">
+                <button id="search-btn" class="icon-btn" data-i18n-title="searchTooltip">
+                    <span>🔍</span>
+                </button>
+                <button id="theme-toggle" class="icon-btn" data-i18n-title="themeTooltip">
+                    <span id="theme-icon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main content -->
+        <div class="main-content">
+            <!-- File explorer -->
+            <aside class="explorer-panel">
+                <div class="explorer-header">
+                    <h2 data-i18n="filesTitle">Files</h2>
+                    <button id="refresh-btn" class="icon-btn" data-i18n-title="refreshTooltip">
+                        <span>🔄</span>
+                    </button>
+                </div>
+                <div id="file-tree" class="file-tree"></div>
+                <div id="explorer-loading" class="loading-state" hidden>
+                    <span data-i18n="loadingFiles">Loading files</span>
+                </div>
+                <div id="explorer-empty" class="empty-state" hidden>
+                    <span data-i18n="noFilesFound">No markdown files found</span>
+                </div>
+            </aside>
+
+            <!-- Markdown viewer with tabs -->
+            <main class="viewer-panel">
+                <!-- Tab bar -->
+                <div id="tab-bar" class="tab-bar" hidden>
+                    <div id="tab-list" class="tab-list"></div>
+                </div>
+
+                <!-- Tab contents -->
+                <div id="tab-contents" class="tab-contents">
+                    <!-- Welcome screen (shown when no tabs) -->
+                    <div id="viewer-welcome" class="welcome-state">
+                        <div class="welcome-content">
+                            <h2 data-i18n="welcomeTitle">Welcome to MarkView</h2>
+                            <p data-i18n="welcomeMessage">Select a markdown file from the sidebar to start viewing</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Search modal -->
+    <div id="search-modal" class="search-modal" hidden>
+        <div class="search-content">
+            <div class="search-header">
+                <input
+                    type="text"
+                    id="search-input"
+                    class="search-input"
+                    data-i18n-placeholder="searchPlaceholder"
+                    autofocus
+                />
+                <button id="search-close" class="search-close" data-i18n-title="searchClose">
+                    <span>✕</span>
+                </button>
+            </div>
+            <div class="search-body">
+                <div id="search-results" class="search-results"></div>
+                <div id="search-loading" class="loading-state" hidden>
+                    <span data-i18n="searching">Searching</span>
+                </div>
+                <div id="search-empty" class="empty-state" hidden>
+                    <span data-i18n="noResults">No results found</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- External libraries (local) -->
+    <script src="libs/marked.min.js"></script>
+    <script src="libs/highlight.min.js"></script>
+
+    <!-- Application scripts -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

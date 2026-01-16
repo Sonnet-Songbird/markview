@@ -1,0 +1,14 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <!-- Clipboard background -->
+  <rect x="192" y="128" width="640" height="768" rx="48" fill="#4A90E2" stroke="#2E5C8A" stroke-width="8"/>
+
+  <!-- Clipboard clip -->
+  <rect x="384" y="64" width="256" height="96" rx="24" fill="#2E5C8A"/>
+  <rect x="400" y="96" width="224" height="48" rx="12" fill="#E8F4F8"/>
+
+  <!-- Markdown "M" symbol - centered -->
+  <path d="M 352 370 L 352 580 L 420 580 L 420 470 L 512 570 L 604 470 L 604 580 L 672 580 L 672 370 L 604 370 L 512 480 L 420 370 Z" fill="#FFFFFF" opacity="0.95"/>
+
+  <!-- Down arrow - centered -->
+  <path d="M 512 620 L 512 750 M 440 685 L 512 757 L 584 685" fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+</svg>

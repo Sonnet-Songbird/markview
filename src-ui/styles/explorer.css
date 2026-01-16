@@ -1,0 +1,118 @@
+/* Explorer panel */
+.explorer-panel {
+    width: var(--explorer-width);
+    background-color: var(--bg-secondary);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Override loading/empty states for explorer panel */
+.explorer-panel .loading-state,
+.explorer-panel .empty-state {
+    position: static;
+    background-color: transparent;
+    z-index: auto;
+}
+
+.explorer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.explorer-header h2 {
+    font-size: var(--font-size-md);
+    font-weight: 600;
+}
+
+/* File tree */
+.file-tree {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--spacing-sm);
+}
+
+.tree-node {
+    user-select: none;
+}
+
+.tree-item {
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    margin: 2px 0;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.tree-item:hover {
+    background-color: var(--hover-bg);
+    transform: translateX(2px);
+}
+
+.tree-item.selected {
+    background-color: var(--selected-bg);
+    font-weight: 500;
+}
+
+.tree-item:active {
+    transform: scale(0.98);
+}
+
+.tree-item-icon {
+    margin-right: var(--spacing-sm);
+    font-size: var(--font-size-base);
+    flex-shrink: 0;
+}
+
+.tree-item-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--font-size-sm);
+}
+
+.tree-item-toggle {
+    width: 16px;
+    height: 16px;
+    margin-right: var(--spacing-xs);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.tree-item-toggle::before {
+    content: '▶';
+    font-size: 10px;
+    color: var(--text-secondary);
+}
+
+.tree-item-toggle.expanded::before {
+    transform: rotate(90deg);
+}
+
+.tree-children {
+    padding-left: var(--spacing-md);
+}
+
+.tree-children.collapsed {
+    display: none;
+}
+
+/* File type icons */
+.icon-folder {
+    color: #54aeff;
+}
+
+.icon-file {
+    color: var(--text-secondary);
+}

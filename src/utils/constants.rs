@@ -1,0 +1,4 @@
+pub const MAX_FILE_SIZE_BYTES: u64 = 10 * 1024 * 1024;
+pub const MAX_SEARCH_RESULTS_PER_FILE: usize = 10;
+pub const MAX_TOTAL_SEARCH_RESULTS: usize = 100;
+pub const WATCHER_POLL_INTERVAL_MS: u64 = 100;
